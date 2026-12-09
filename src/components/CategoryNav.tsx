@@ -19,11 +19,22 @@ export default function CategoryNav({
 }) {
   return (
     <nav aria-label="Casino categories" className="no-scrollbar -mx-4 overflow-x-auto px-4 pb-1.5">
-      <ul className="flex w-max gap-2" role="list">
+      <ul className="flex min-w-max gap-2" role="list">
         {categories.map((c) => {
           const active = c.slug === selected
+          /*
+           * EQUAL TABS: `flex-1` carries a ZERO basis, so every tab is sized by
+           * the row rather than by its own label — one set of filters instead of
+           * a row of differently sized buttons. `basis-auto` (the previous rule)
+           * put each tab's own content back as its starting width, which is what
+           * made them unequal.
+           *
+           * `whitespace-nowrap` on the tab keeps the floor at the longest label,
+           * so a row too wide for the page scrolls in its track rather than
+           * squashing a label out of its own tab.
+           */
           return (
-            <li key={c.id}>
+            <li key={c.id} className="flex flex-1">
               <Link
                 /*
                  * ALWAYS the canonical category route. The query forms
@@ -34,7 +45,7 @@ export default function CategoryNav({
                  */
                 href={`/categories/${c.slug}`}
                 aria-current={active ? 'page' : undefined}
-                className={`flex min-h-11 items-center gap-2 whitespace-nowrap rounded-full border-[1.5px] px-4 text-sm font-medium transition-colors ${
+                className={`flex min-h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full border-[1.5px] px-4 text-sm font-medium transition-colors ${
                   active
                     ? 'border-sand bg-sand text-card-ink'
                     : 'border-line-soft text-ink-soft hover:border-ink hover:text-ink'
