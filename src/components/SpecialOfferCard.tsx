@@ -3,18 +3,6 @@ import Link from 'next/link'
 import { resolveImageUrl } from '@/lib/images'
 import type { SpecialOffer } from '@shared/types/specialOffer'
 
-/**
- * The bonus type whose offers carry a Claim button.
- *
- * WHY A TYPE AND NOT THE LINK. Claim used to appear on any offer that happened
- * to carry an affiliate URL, which made the card's primary action a property of
- * the data rather than an editorial decision: filing a bonus under "Free Spins"
- * or "Cashback" still produced a Claim button, because those offers have links
- * too. Claim now means one thing — this is a Special Offer — and whether the
- * offer has a link of its own no longer decides it.
- */
-export const CLAIMABLE_BONUS_CATEGORY = 'special-offers'
-
 /** The grid offer cards sit in: 3 / 2 / 1 across. */
 export const OFFER_GRID = 'grid grid-cols-1 gap-[18px] sm:grid-cols-2 min-[61.25rem]:grid-cols-3'
 
@@ -62,9 +50,12 @@ export default function SpecialOfferCard({ offer }: { offer: SpecialOffer }) {
   const logo = resolveImageUrl(offer.casino?.image_path ?? offer.image_path)
   const casinoName = offer.casino?.name ?? ''
 
-  // Claim is a property of the bonus TYPE, not of whether a link happens
-  // to be filled in. See CLAIMABLE_BONUS_CATEGORY.
-  const claimable = offer.bonus_category_slug === CLAIMABLE_BONUS_CATEGORY
+  // EVERY bonus type carries a Claim. It used to be the Special Offers type
+  // alone, which meant a Free Spins or Cashback bonus with a perfectly good
+  // link rendered no way to take it. Where the button GOES is decided below:
+  // the offer's own link when it has one, else the offer's page, where the
+  // terms and the operator are.
+  const claimable = true
 
   return (
     <article className="of-card relative flex flex-col gap-3 rounded-[20px] bg-card p-5 text-card-ink">
@@ -87,14 +78,13 @@ export default function SpecialOfferCard({ offer }: { offer: SpecialOffer }) {
       {offer.bonuses && <p className="border-t border-dashed border-card-line pt-3 text-[15px] font-semibold leading-[1.35] text-pine [overflow-wrap:anywhere]">{offer.bonuses}</p>}
       <div className="relative z-10 mt-auto flex gap-2 pt-1">
         {/*
-          * Claim belongs to the Special Offers bonus type and to nothing else.
+          * Claim is on EVERY bonus type now. Where it goes depends on the offer:
           *
-          *   Special Offers + link   →  Details · Claim → the casino
-          *   Special Offers, NO link →  Claim alone, leading to the offer's own
+          *   has a link →  Details · Claim → the operator
+          *   no link    →  Claim alone, leading to the offer's own
           *                              page, where the terms and the operator
           *                              are.
-          *   any other bonus type    →  Details alone.
-          */}
+                    */}
         {!(claimable && !offer.affiliate_url) && (
           <Link href={`/special-offers/${offer.slug}`} className="btn-l min-h-11 flex-1 px-3 text-sm">
             Details<span className="sr-only"> — {offer.title}</span>
@@ -147,7 +137,12 @@ export function OfferRow({
   heading?: 'h3' | 'h4'
 }) {
   const logo = logoOverride ?? resolveImageUrl(offer.casino?.image_path ?? offer.image_path)
-  const claimable = offer.bonus_category_slug === CLAIMABLE_BONUS_CATEGORY
+  // EVERY bonus type carries a Claim. It used to be the Special Offers type
+  // alone, which meant a Free Spins or Cashback bonus with a perfectly good
+  // link rendered no way to take it. Where the button GOES is decided below:
+  // the offer's own link when it has one, else the offer's page, where the
+  // terms and the operator are.
+  const claimable = true
   const kicker = kickerOverride ?? offer.casino?.name ?? offer.bonus_category_name ?? ''
 
   return (
