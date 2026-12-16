@@ -236,37 +236,12 @@ export default async function SpecialOfferDetailPage({ params }: Props) {
             )}
 
             {/* The offer panel — the mockup's `.side` on the cream paper.
-                `order-first` BELOW 980px, where the two cells stack: the Claim
-                button is what this page exists for, and a 16:6 band of artwork
-                ahead of it pushed the button off a phone screen. From 980px the
-                two sit side by side and the order is the grid's again. */}
-            <header className="order-first flex flex-col justify-center gap-3.5 rounded-[20px] bg-card p-6 text-card-ink min-[61.25rem]:order-none">
-              {(offer.bonus_category_name || offer.casino?.name) && (
-                <p className="lab lab-card">{[offer.bonus_category_name, offer.casino?.name].filter(Boolean).join(' · ')}</p>
-              )}
-              <h1 className="font-display text-[clamp(28px,3.2vw,38px)] leading-[1.1] [overflow-wrap:anywhere]">{offer.title}</h1>
-              <div className="flex flex-wrap items-center gap-2 text-sm font-semibold text-card-soft">
-                <span className="leading-none tracking-[1px] text-gold" role="img" aria-label={`${offer.rating} out of 5`}>
-                  {'★'.repeat(offer.rating)}
-                  <span className="text-star-empty" aria-hidden>
-                    {'★'.repeat(5 - offer.rating)}
-                  </span>
-                </span>
-                <span className="tabular-nums">{offer.rating.toFixed(1)}</span>
-                {offer.casino && (
-                  <>
-                    <span aria-hidden>·</span>
-                    <span>
-                      Offer by{' '}
-                      <Link href={`/casinos/${offer.casino.slug}`} className="text-pine underline underline-offset-2 hover:text-card-ink">
-                        {offer.casino.name}
-                      </Link>
-                    </span>
-                  </>
-                )}
-              </div>
-              {offer.bonuses && <p className="font-display text-2xl leading-[1.2] text-pine [overflow-wrap:anywhere]">{offer.bonuses}</p>}
-
+                CLAIM FIRST inside it (reordered 2026-12-16): below 980px the
+                panel follows the artwork, so the button is what a phone meets
+                straight under the image; from 980px the two sit side by side
+                and the button heads the column. The type, the title, the rating
+                and the amount follow it. */}
+            <header className="flex flex-col justify-center gap-3.5 rounded-[20px] bg-card p-6 text-card-ink">
               {/* An EXPIRED offer keeps its page — the URL stays valid and the
                   terms stay readable — but it must never be presented as
                   claimable. The CTA is replaced with a plain statement rather
@@ -299,15 +274,32 @@ export default async function SpecialOfferDetailPage({ params }: Props) {
                   Read the full review <span aria-hidden>→</span>
                 </Link>
               )}
-              {/* Compliance under the CTA: read beside the button it qualifies. */}
-              <p className="text-xs text-card-muted">
-                18+. T&amp;Cs apply — read the full conditions on the operator&apos;s own site before
-                depositing.{' '}
-                <Link href="/responsible-gambling" className="underline underline-offset-2 hover:text-card-ink">
-                  Play responsibly
-                </Link>
-                .
-              </p>
+              {(offer.bonus_category_name || offer.casino?.name) && (
+                <p className="lab lab-card">{[offer.bonus_category_name, offer.casino?.name].filter(Boolean).join(' · ')}</p>
+              )}
+              <h1 className="font-display text-[clamp(28px,3.2vw,38px)] leading-[1.1] [overflow-wrap:anywhere]">{offer.title}</h1>
+              <div className="flex flex-wrap items-center gap-2 text-sm font-semibold text-card-soft">
+                <span className="leading-none tracking-[1px] text-gold" role="img" aria-label={`${offer.rating} out of 5`}>
+                  {'★'.repeat(offer.rating)}
+                  <span className="text-star-empty" aria-hidden>
+                    {'★'.repeat(5 - offer.rating)}
+                  </span>
+                </span>
+                <span className="tabular-nums">{offer.rating.toFixed(1)}</span>
+                {offer.casino && (
+                  <>
+                    <span aria-hidden>·</span>
+                    <span>
+                      Offer by{' '}
+                      <Link href={`/casinos/${offer.casino.slug}`} className="text-pine underline underline-offset-2 hover:text-card-ink">
+                        {offer.casino.name}
+                      </Link>
+                    </span>
+                  </>
+                )}
+              </div>
+              {offer.bonuses && <p className="font-display text-2xl leading-[1.2] text-pine [overflow-wrap:anywhere]">{offer.bonuses}</p>}
+
             </header>
           </div>
 
@@ -326,6 +318,19 @@ export default async function SpecialOfferDetailPage({ params }: Props) {
               />
             </section>
           )}
+
+          {/* The 18+ / T&Cs line CLOSES the page (moved here 2026-12-16).
+              It used to sit in the offer panel, under the Claim button; the
+              owner asked for it at the foot of the page. Same words, same
+              link, still in the indexed HTML — only the position moved. */}
+          <p className="mt-12 text-xs text-muted">
+            18+. T&amp;Cs apply — read the full conditions on the operator&apos;s own site before
+            depositing.{' '}
+            <Link href="/responsible-gambling" className="underline underline-offset-2 hover:text-ink">
+              Play responsibly
+            </Link>
+            .
+          </p>
         </div>
       </main>
     </>
