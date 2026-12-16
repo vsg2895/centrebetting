@@ -235,8 +235,12 @@ export default async function SpecialOfferDetailPage({ params }: Props) {
               )
             )}
 
-            {/* The offer panel — the mockup's `.side` on the cream paper. */}
-            <header className="flex flex-col justify-center gap-3.5 rounded-[20px] bg-card p-6 text-card-ink">
+            {/* The offer panel — the mockup's `.side` on the cream paper.
+                `order-first` BELOW 980px, where the two cells stack: the Claim
+                button is what this page exists for, and a 16:6 band of artwork
+                ahead of it pushed the button off a phone screen. From 980px the
+                two sit side by side and the order is the grid's again. */}
+            <header className="order-first flex flex-col justify-center gap-3.5 rounded-[20px] bg-card p-6 text-card-ink min-[61.25rem]:order-none">
               {(offer.bonus_category_name || offer.casino?.name) && (
                 <p className="lab lab-card">{[offer.bonus_category_name, offer.casino?.name].filter(Boolean).join(' · ')}</p>
               )}
