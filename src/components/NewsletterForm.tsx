@@ -3,10 +3,12 @@
 import { useState } from 'react'
 import { collectDeviceReport } from '@/lib/deviceReport'
 import { COPY } from '@/constants/copy'
+import { useSiteCopy } from '@/components/SiteCopy'
 import { useToast } from '@/components/ToastProvider'
 import { isValidEmail } from '@/lib/email'
 
 export default function NewsletterForm() {
+  const siteCopy = useSiteCopy()
   const [email, setEmail] = useState('')
   const [loading, setLoading] = useState(false)
   const [website, setWebsite] = useState('')
@@ -40,7 +42,7 @@ export default function NewsletterForm() {
         }
 
         setSuggestedEmail(data.suggested_email ?? null)
-        toast(data.errors?.email?.[0] ?? data.message ?? COPY.newsletter.error, 'error')
+        toast(data.errors?.email?.[0] ?? data.message ?? (siteCopy.newsletter_error ?? COPY.newsletter.error), 'error')
         return
       }
       // The API reports whether a verification email is actually going out
@@ -51,10 +53,10 @@ export default function NewsletterForm() {
       const { email_sent: emailSent } = (await res.json().catch(() => ({}))) as { email_sent?: boolean }
 
       // Keep the form in place; confirm via a top-corner toast.
-      toast(emailSent === false ? COPY.newsletter.successNoEmail : COPY.newsletter.success, 'success')
+      toast(emailSent === false ? (siteCopy.newsletter_success_no_email ?? COPY.newsletter.successNoEmail) : (siteCopy.newsletter_success ?? COPY.newsletter.success), 'success')
       setEmail('')
     } catch {
-      toast(COPY.newsletter.error, 'error')
+      toast((siteCopy.newsletter_error ?? COPY.newsletter.error), 'error')
     } finally {
       setLoading(false)
     }
@@ -63,8 +65,8 @@ export default function NewsletterForm() {
   return (
     <div className="flex flex-wrap items-center justify-between gap-4">
       <div className="min-w-0 flex-[1_1_360px]">
-        <p className="font-display text-xl text-ink">{COPY.newsletter.title}</p>
-        <p className="mt-0.5 text-[13px] text-ink-soft">{COPY.newsletter.subtitle}</p>
+        <p className="font-display text-xl text-ink">{(siteCopy.newsletter_title ?? COPY.newsletter.title)}</p>
+        <p className="mt-0.5 text-[13px] text-ink-soft">{(siteCopy.newsletter_subtitle ?? COPY.newsletter.subtitle)}</p>
       </div>
 
       <div className="w-full min-w-0 flex-[0_1_420px]">
@@ -120,10 +122,10 @@ export default function NewsletterForm() {
             name="email"
             required
             autoComplete="email"
-            aria-label={COPY.newsletter.emailLabel}
+            aria-label={(siteCopy.newsletter_email_label ?? COPY.newsletter.emailLabel)}
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder={COPY.newsletter.placeholder}
+            placeholder={(siteCopy.newsletter_placeholder ?? COPY.newsletter.placeholder)}
             className="h-[46px] w-full min-w-0 rounded-xl min-[400px]:flex-1 border-[1.5px] border-line-soft bg-cream px-3.5 text-sm text-ink placeholder:text-muted focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
           />
           <button
@@ -131,7 +133,7 @@ export default function NewsletterForm() {
             disabled={loading}
             className="btn-g min-h-[46px] shrink-0 px-[22px] text-[15px] disabled:opacity-60"
           >
-            {loading ? COPY.newsletter.checking : COPY.newsletter.button}
+            {loading ? (siteCopy.newsletter_checking ?? COPY.newsletter.checking) : (siteCopy.newsletter_button ?? COPY.newsletter.button)}
           </button>
         </form>
 

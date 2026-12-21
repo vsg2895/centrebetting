@@ -14,10 +14,23 @@ import Link from 'next/link'
  * `onCard` is for the footer, which sits on the cream paper: the wordmark takes
  * the dark ink there and the tagline the paper's muted tone.
  */
+/*
+ * The line under the wordmark, overridable from the admin.
+ *
+ * A DEFAULT rather than a required prop: Logo is rendered twice in the layout
+ * (header and footer) and the two must never drift, and a site whose admin has
+ * set nothing — or whose copy endpoint was unreachable — has to go on showing
+ * this exact string. `tagline={undefined}` therefore lands here, which is what
+ * the layout passes when the field is unset.
+ */
+const DEFAULT_TAGLINE = 'Your Central Casino Guide'
+
 export default function Logo({
   className = '',
   onCard = false,
+  tagline = DEFAULT_TAGLINE,
 }: {
+  tagline?: string
   className?: string
   onCard?: boolean
 }) {
@@ -38,7 +51,7 @@ export default function Logo({
           Centre<span className="text-brand">Betting</span>
         </span>
         <span className={`text-[10px] font-bold uppercase tracking-[0.16em] ${onCard ? 'text-card-muted' : 'text-muted'}`}>
-          Your Central Casino Guide
+          {tagline}
         </span>
       </span>
     </Link>
