@@ -1,4 +1,4 @@
-import type { SpecialOfferTerms } from '@shared/types/specialOffer'
+import type { SpecialOfferTerms, SpecialOfferPageCopy } from '@shared/types/specialOffer'
 
 /**
  * The terms a player needs before depositing, as labelled figures.
@@ -19,7 +19,9 @@ import type { SpecialOfferTerms } from '@shared/types/specialOffer'
  * sites/centrebetting-redesign.html): the figures are the whole reason the page
  * exists, so they get tiles of their own rather than a line of fine print.
  */
-export default function BonusTerms({ terms }: { terms: SpecialOfferTerms }) {
+export default function BonusTerms(
+  { terms, copy }: { terms: SpecialOfferTerms; copy?: SpecialOfferPageCopy },
+) {
   const rows: Array<[string, string]> = []
 
   const push = (label: string, value: string | null) => {
@@ -27,17 +29,19 @@ export default function BonusTerms({ terms }: { terms: SpecialOfferTerms }) {
     if (trimmed !== '') rows.push([label, trimmed])
   }
 
-  push('Wagering', terms.wagering_requirement)
-  push('Min deposit', terms.min_deposit)
-  push('Max cashout', terms.max_cashout)
-  push('Bonus code', terms.bonus_code)
+  // `copy` is OPTIONAL: this component also renders on casino pages, which
+  // never fetch an offer's copy. Those keep the shipped labels.
+  push(copy?.terms_label_wagering ?? 'Wagering', terms.wagering_requirement)
+  push(copy?.terms_label_min_deposit ?? 'Min deposit', terms.min_deposit)
+  push(copy?.terms_label_max_cashout ?? 'Max cashout', terms.max_cashout)
+  push(copy?.terms_label_bonus_code ?? 'Bonus code', terms.bonus_code)
 
   if (rows.length === 0 && !terms.terms_url && !terms.expires_at) return null
 
   return (
     <section className="mt-10" aria-labelledby="bonus-terms">
       <h2 id="bonus-terms" className="font-display text-[clamp(30px,3.6vw,44px)] leading-none text-ink">
-        Before you claim
+        {copy?.terms_heading ?? 'Before you claim'}
       </h2>
 
       {rows.length > 0 && (
