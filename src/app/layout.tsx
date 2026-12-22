@@ -19,6 +19,7 @@ import MobileNav from '@/components/MobileNav'
 import { resolveImageUrl } from '@/lib/images'
 import { LEGAL_PAGES } from '@/constants/legalPages'
 import type { SocialLink } from '@shared/types/socialLink'
+import type { SiteChromeCopy, SiteChromeFooterKey } from '@shared/types/specialOffer'
 import './globals.css'
 
 // The mockup's two faces: Outfit for text (and the spaced-capital eyebrows),
@@ -165,8 +166,34 @@ const FOOTER_EXPLORE = ['about', 'contact']
 const FOOTER_LEGAL = ['privacy-policy', 'terms', 'cookie-policy', 'disclaimer']
 const FOOTER_POLICIES = ['responsible-gambling', 'affiliate-disclosure', 'editorial-policy', 'aml-policy', 'kyc-policy']
 
-function footerPages(slugs: string[]) {
-  return LEGAL_PAGES.filter(({ slug }) => slugs.includes(slug))
+/**
+ * Which admin field renames which footer link, keyed by the page's slug.
+ *
+ * The LABEL only. The slug stays whatever legalPages.ts says, so renaming a
+ * link in the admin can never change its URL or break an existing link, and a
+ * page with no entry here simply keeps the label the site ships.
+ */
+const FOOTER_LINK_COPY: Record<string, SiteChromeFooterKey> = {
+  about: 'footer_link_about',
+  contact: 'footer_link_contact',
+  'privacy-policy': 'footer_link_privacy_policy',
+  terms: 'footer_link_terms',
+  'cookie-policy': 'footer_link_cookie_policy',
+  disclaimer: 'footer_link_disclaimer',
+  'responsible-gambling': 'footer_link_responsible_gambling',
+  'affiliate-disclosure': 'footer_link_affiliate_disclosure',
+  'aml-policy': 'footer_link_aml_policy',
+  'kyc-policy': 'footer_link_kyc_policy',
+  'editorial-policy': 'footer_link_editorial_policy',
+}
+
+function footerPages(slugs: string[], copy: SiteChromeCopy) {
+  return LEGAL_PAGES
+    .filter(({ slug }) => slugs.includes(slug))
+    .map(({ slug, label }) => {
+      const key = FOOTER_LINK_COPY[slug]
+      return { slug, label: (key !== undefined ? copy[key] : undefined) ?? label }
+    })
 }
 
 /** The safer-play reminders in the footer's 18+ panel. */
@@ -376,7 +403,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
                         </li>
                       ),
                     )}
-                    {footerPages(FOOTER_EXPLORE).map(({ slug, label }) => (
+                    {footerPages(FOOTER_EXPLORE, siteCopy).map(({ slug, label }) => (
                       <li key={slug}><Link href={`/${slug}`} className={FOOTER_LINK}>{label}</Link></li>
                     ))}
                   </ul>
@@ -384,7 +411,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
                 <nav aria-label="Legal">
                   <p className={FOOTER_HEAD}>{siteCopy.footer_legal_heading ?? 'Legal'}</p>
                   <ul className="flex flex-col">
-                    {footerPages(FOOTER_LEGAL).map(({ slug, label }) => (
+                    {footerPages(FOOTER_LEGAL, siteCopy).map(({ slug, label }) => (
                       <li key={slug}><Link href={`/${slug}`} className={FOOTER_LINK}>{label}</Link></li>
                     ))}
                     <li>
@@ -395,7 +422,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
                 <nav aria-label="Policies">
                   <p className={FOOTER_HEAD}>{siteCopy.footer_policies_heading ?? 'Policies'}</p>
                   <ul className="flex flex-col">
-                    {footerPages(FOOTER_POLICIES).map(({ slug, label }) => (
+                    {footerPages(FOOTER_POLICIES, siteCopy).map(({ slug, label }) => (
                       <li key={slug}><Link href={`/${slug}`} className={FOOTER_LINK}>{label}</Link></li>
                     ))}
                   </ul>
@@ -406,7 +433,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
             {/* The 18+ panel. Not `aria-hidden`: the sentence beside it never
                 says the age, so a screen reader needs the "18+" too. */}
             <div className="grid grid-cols-1 items-center gap-x-6 gap-y-[18px] rounded-[20px] border-[1.5px] border-card-line bg-card p-[18px] sm:grid-cols-[auto_minmax(0,1fr)] sm:px-6 sm:py-5 min-[61.25rem]:grid-cols-[auto_minmax(0,1fr)_auto]">
-              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-brand text-[17px] font-bold text-brand-ink">18+</span>
+              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-brand text-[17px] font-bold text-brand-ink">{siteCopy.footer_age_badge ?? '18+'}</span>
               <div>
                 <p className="font-display text-[22px]">{siteCopy.footer_responsibly_lead ?? 'Gamble responsibly.'}</p>
                 <p className="mt-1 text-sm leading-normal text-card-soft">{(siteCopy.footer_disclaimer ?? COPY.footer.disclaimer)}</p>
