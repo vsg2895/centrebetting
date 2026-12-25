@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { collectDeviceReport } from '@/lib/deviceReport'
 import { COPY } from '@/constants/copy'
-import CountrySelect from '@/components/CountrySelect'
+import CountrySelect, { PICKER_PAD } from '@/components/CountrySelect'
 import { useSiteCopy } from '@/components/SiteCopy'
 import { useToast } from '@/components/ToastProvider'
 import { isValidEmail } from '@/lib/email'
@@ -121,23 +121,26 @@ export default function NewsletterForm() {
           {/* A placeholder is not a label: it disappears on the first keystroke
               and screen readers do not reliably announce it. `autoComplete`
               lets a phone offer the visitor's own address in one tap. */}
-          {/* The country picker: optional, preselected from the visitor's own
-              address, and sitting before the field so it can be ignored without
-              being in the way of the one thing the form needs. It inherits this
-              form's own text colour rather than carrying one of its own. */}
-          <CountrySelect value={country} onChange={setCountry} className="w-full min-[400px]:w-[4.75rem]" />
 
-          <input
-            type="email"
-            name="email"
-            required
-            autoComplete="email"
-            aria-label={(siteCopy.newsletter_email_label ?? COPY.newsletter.emailLabel)}
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder={(siteCopy.newsletter_placeholder ?? COPY.newsletter.placeholder)}
-            className="h-[46px] w-full min-w-0 rounded-xl min-[400px]:flex-1 border-[1.5px] border-line-soft bg-cream px-3.5 text-sm text-ink placeholder:text-muted focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
-          />
+          {/* The country picker sits INSIDE this field, so the field
+              keeps its own border and the picker is not a stray control
+              floating beside it. The wrapper carries the width the field
+              used to carry; the field now fills the wrapper. */}
+          <span className="relative flex items-center min-w-0 min-[400px]:flex-1">
+            <CountrySelect value={country} onChange={setCountry} />
+            <input
+                        type="email"
+              name="email"
+              required
+              autoComplete="email"
+              aria-label={(siteCopy.newsletter_email_label ?? COPY.newsletter.emailLabel)}
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder={(siteCopy.newsletter_placeholder ?? COPY.newsletter.placeholder)}
+              className="h-[46px] w-full rounded-xl border-[1.5px] border-line-soft bg-cream px-3.5 text-sm text-ink placeholder:text-muted focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
+              style={{ paddingLeft: PICKER_PAD }}
+            />
+          </span>
           <button
             type="submit"
             disabled={loading}
