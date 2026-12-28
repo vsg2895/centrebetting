@@ -50,7 +50,7 @@ export default function Logo({
         <span className="font-display text-[22px] leading-none">
           Centre<span className="text-brand">Betting</span>
         </span>
-        <span className={`text-[10px] font-bold uppercase tracking-[0.16em] ${onCard ? 'text-card-muted' : 'text-muted'}`}>
+        <span aria-hidden className={`text-[10px] font-bold uppercase tracking-[0.16em] ${onCard ? 'text-card-muted' : 'text-muted'}`}>
           {tagline}
         </span>
       </span>

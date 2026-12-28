@@ -21,7 +21,7 @@ function initials(name: string): string {
 
 function Stars({ rating, className = '' }: { rating: number; className?: string }) {
   return (
-    <span className={`leading-none tracking-[1px] text-gold ${className}`} role="img" aria-label={`${rating} out of 5`}>
+    <span className={`leading-none tracking-[1px] text-gold ${className}`} role="img" aria-label={`Rated ${rating} out of 5`}>
       {'★'.repeat(rating)}
       <span className="text-star-empty" aria-hidden>
         {'★'.repeat(5 - rating)}

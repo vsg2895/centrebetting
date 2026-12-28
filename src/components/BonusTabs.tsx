@@ -57,7 +57,7 @@ export default function BonusTabs({ sections }: { sections: BonusSection[] }) {
                 htmlFor={`bt-${i}`}
                 className="ftab flex min-h-[76px] w-full cursor-pointer flex-col gap-1 rounded-[14px] bg-surface px-3.5 pb-3 pt-3 text-ink sm:min-h-24 sm:gap-1.5 sm:px-4 sm:pb-3.5 sm:pt-4 peer-checked:bg-card peer-checked:text-card-ink peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-gold min-[61.25rem]:min-h-[104px] min-[61.25rem]:rounded-b-none min-[61.25rem]:peer-checked:min-h-[116px]"
               >
-                <b className="font-display text-[32px] font-normal leading-[0.9] text-gold sm:text-[40px]">{section.offers_count}</b>
+                <b className="font-display text-[32px] font-normal leading-[0.9] text-gold sm:text-[40px]">{section.offers_count}<span className="sr-only"> offers in total</span></b>
                 <span className="text-sm font-semibold leading-tight [overflow-wrap:anywhere]">{section.name}</span>
               </label>
             </span>

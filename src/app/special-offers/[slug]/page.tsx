@@ -293,7 +293,7 @@ export default async function SpecialOfferDetailPage({ params }: Props) {
               )}
               <h1 className="font-display text-[clamp(28px,3.2vw,38px)] leading-[1.1] [overflow-wrap:anywhere]">{offer.title}</h1>
               <div className="flex flex-wrap items-center gap-2 text-sm font-semibold text-card-soft">
-                <span className="leading-none tracking-[1px] text-gold" role="img" aria-label={`${offer.rating} out of 5`}>
+                <span className="leading-none tracking-[1px] text-gold" role="img" aria-label={`Rated ${offer.rating} out of 5`}>
                   {'★'.repeat(offer.rating)}
                   <span className="text-star-empty" aria-hidden>
                     {'★'.repeat(5 - offer.rating)}
