@@ -92,7 +92,7 @@ export default function SpecialOfferCard({ offer }: { offer: SpecialOffer }) {
         )}
         {claimable && (
           offer.affiliate_url ? (
-            <a href={offer.affiliate_url} target="_blank" rel="nofollow sponsored noopener" className="btn-g min-h-11 flex-1 px-3 text-sm">Claim</a>
+            <a href={offer.affiliate_url} target="_blank" rel="nofollow sponsored noopener" data-offer-id={offer.id} className="btn-g min-h-11 flex-1 px-3 text-sm">Claim</a>
           ) : (
             // No affiliate URL of its own: the offer's page is the only place
             // that can lead to the operator. An internal link, so no sponsored rel.
@@ -168,7 +168,7 @@ export function OfferRow({
       <span className="pointer-events-none relative z-10 col-span-full flex sm:col-span-1 sm:col-start-3 sm:row-span-2 sm:row-start-1 min-[61.25rem]:col-start-4 min-[61.25rem]:row-span-1">
         {claim && claimable ? (
           offer.affiliate_url ? (
-            <a href={offer.affiliate_url} target="_blank" rel="nofollow sponsored noopener" className="btn-g pointer-events-auto min-h-11 w-full px-4 text-sm">Claim</a>
+            <a href={offer.affiliate_url} target="_blank" rel="nofollow sponsored noopener" data-offer-id={offer.id} className="btn-g pointer-events-auto min-h-11 w-full px-4 text-sm">Claim</a>
           ) : (
             // No affiliate URL of its own: the offer's page is the only place
             // that can lead to the operator. An internal link, so no sponsored rel.
