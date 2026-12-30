@@ -283,6 +283,13 @@ export default async function SpecialOfferDetailPage({ params }: Props) {
                   </a>
                 )
               )}
+              {/* An offer with NO affiliate link renders nothing above by default —
+                  the page simply has no button. The note appears only once an editor
+                  writes one, so wiring this field cannot put a sentence on a page
+                  that never had it. */}
+              {!offer.terms?.expired && !offer.affiliate_url && copy?.no_link_note && (
+                <p className="rounded-xl border border-card-line bg-white px-5 py-4 text-[14px] font-semibold text-card-soft">{copy.no_link_note}</p>
+              )}
               {offer.casino && (
                 <Link href={`/casinos/${offer.casino.slug}`} className="btn-l min-h-12 px-[22px] text-[15px] sm:min-w-64 sm:self-start min-[61.25rem]:self-stretch">
                   {copy?.review_link ?? 'Read the full review'} <span aria-hidden>→</span>
